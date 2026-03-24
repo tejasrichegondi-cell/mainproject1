@@ -1,0 +1,159 @@
+/*
+ * responsive.css
+ * Custom responsive overrides for the Automatic English Essay Scoring project.
+ * Ensures proper display on both desktop and mobile devices.
+ */
+
+/* ========================================
+   GLOBAL FORM INPUTS
+   Make all Django-rendered form widgets
+   full-width and styled like Bootstrap.
+   ======================================== */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="tel"],
+textarea,
+select {
+    width: 100% !important;
+    padding: 10px 14px !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 6px !important;
+    font-size: 15px !important;
+    box-sizing: border-box !important;
+    margin-top: 2px !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    border-color: #47b2e4 !important;
+    box-shadow: 0 0 0 3px rgba(71,178,228,0.18) !important;
+    outline: none !important;
+}
+
+/* ========================================
+   FORM CARDS - Responsive centering
+   ======================================== */
+.form-card-wrapper {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    padding: 40px 0;
+}
+
+.form-card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+    padding: 40px 48px;
+    width: 100%;
+}
+
+/* On small screens, reduce padding */
+@media (max-width: 576px) {
+    .form-card {
+        padding: 28px 20px;
+        border-radius: 10px;
+    }
+}
+
+/* ========================================
+   LOGIN / REGISTER PAGE SECTIONS
+   ======================================== */
+#user-login-section,
+#admin-login-section,
+#user-register-section {
+    background: linear-gradient(135deg, #f3f5fa 0%, #e6f0fb 100%);
+    min-height: 100vh;
+    padding: 80px 0 40px;
+}
+
+/* ========================================
+   BASE.HTML PUBLIC NAVBAR LOGO
+   Truncate long title on small screens
+   ======================================== */
+#header .logo h1 a span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 60vw;
+    display: inline-block;
+}
+
+@media (max-width: 480px) {
+    #header .logo h1 {
+        font-size: 16px !important;
+        letter-spacing: 0.5px;
+    }
+}
+
+/* ========================================
+   USER / ADMIN INNER PAGES - NAVBAR
+   Fix Bootstrap 4 mobile toggler alignment
+   ======================================== */
+.navbar-brand span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 55vw;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* ========================================
+   PREDICT FORM INNER BOX
+   ======================================== */
+.predict-card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 576px) {
+    .predict-card {
+        padding: 24px 16px;
+    }
+}
+
+/* ========================================
+   USER HOMEPAGE CARD
+   ======================================== */
+.home-card {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.10);
+}
+
+@media (max-width: 576px) {
+    .home-card {
+        padding: 24px 16px;
+    }
+}
+
+/* ========================================
+   ADMIN - VIEW USERS TABLE
+   Scrollable table on mobile
+   ======================================== */
+.table-responsive {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ========================================
+   UTILITIES
+   ======================================== */
+.section-pad {
+    padding: 60px 0;
+}
+
+@media (max-width: 768px) {
+    .section-pad {
+        padding: 32px 0;
+    }
+}

@@ -1,0 +1,14 @@
+django>=4.1.0
+gunicorn
+whitenoise
+pandas
+numpy
+seaborn
+matplotlib
+scikit-learn
+nltk
+gensim
+tensorflow
+Pillow
+pytesseract
+python-dotenv

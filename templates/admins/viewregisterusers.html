@@ -1,0 +1,46 @@
+{% extends 'admins/adminbase.html'%}
+{%block contents%}
+
+ <section id="intro">
+
+    <div class="container section-pad">
+      <h2 class="text-center fw-bold mb-4">View RegisterUser Details</h2>
+      <div class="table-responsive">
+        <table class="table table-bordered bg-light text-dark shadow-sm">
+          <thead class="bg-primary text-white">
+            <tr>
+              <th>S.No</th>
+              <th>Name</th>
+              <th>Login ID</th>
+              <th>Mobile</th>
+              <th>Email</th>
+              <th>Locality</th>
+              <th>Status</th>
+              <th>Activate</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for i in data %}
+                                                  <tr style="color: Black">
+                                                      <td>{{forloop.counter}}</td>
+                                                      <td>{{i.name}}</td>
+                                                      <td>{{i.loginid}}</td>
+                                                      <td>{{i.mobile}}</td>
+                                                      <td>{{i.email}}</td>
+                                                      <td>{{i.locality}}</td>
+                                                      <td>{{i.status}}</td>
+      
+                                                      {% if i.status == 'waiting' %}
+                                                      <td><a class="btn btn-sm btn-outline-primary" href="/ActivaUsers/?uid={{ i.id }}">Activate</a></td>
+                                                      {% else %}
+                                                      <td class="text-success fw-bold"> <i class="fa fa-check-circle"></i> Activated</td>
+                                                      {% endif %}
+                                                  </tr>
+                                                  {% endfor %}
+      
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+{%endblock%}

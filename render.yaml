@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: essay-scoring
+    env: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+
